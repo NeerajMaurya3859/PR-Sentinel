@@ -1,0 +1,70 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #fafafa;
+  --panel: #ffffff;
+  --subtle: #f4f4f5;
+  --line: #e4e4e7;
+  --fg: #18181b;
+  --muted: #71717a;
+  --accent: #4f46e5;
+  --accent-fg: #ffffff;
+  --sev-critical: #be123c;
+  --sev-high: #dc2626;
+  --sev-medium: #b45309;
+  --sev-low: #2563eb;
+  --ok: #15803d;
+  --info: #52525b;
+}
+.dark {
+  --bg: #0a0a0c;
+  --panel: #111114;
+  --subtle: #18181c;
+  --line: #26262c;
+  --fg: #ececf0;
+  --muted: #8d8d98;
+  --accent: #818cf8;
+  --accent-fg: #0a0a0c;
+  --sev-critical: #fb7185;
+  --sev-high: #f87171;
+  --sev-medium: #fbbf24;
+  --sev-low: #60a5fa;
+  --ok: #4ade80;
+  --info: #a1a1aa;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-subtle: var(--subtle);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-critical: var(--sev-critical);
+  --color-high: var(--sev-high);
+  --color-medium: var(--sev-medium);
+  --color-low: var(--sev-low);
+  --color-ok: var(--ok);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+html { background: var(--bg); color: var(--fg); -webkit-font-smoothing: antialiased; }
+body { font-family: var(--font-sans); font-size: 14px; line-height: 1.5; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+::selection { background: color-mix(in srgb, var(--accent) 30%, transparent); }
+
+/* A tinted label. The colour comes from --c, set per tone. */
+.tag {
+  display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+  padding: 1px 7px; border-radius: 5px; font-size: 12px; font-weight: 500; line-height: 18px;
+  color: var(--c); background: color-mix(in srgb, var(--c) 11%, transparent);
+  border: 1px solid color-mix(in srgb, var(--c) 26%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pulse { animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .35; } }
+}

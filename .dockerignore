@@ -1,0 +1,10 @@
+**
+!backend
+!ai
+**/__pycache__
+**/.venv
+**/.env
+**/*.pem
+**/*.egg-info
+**/build
+**/tests

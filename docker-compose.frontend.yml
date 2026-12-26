@@ -1,0 +1,8 @@
+# Optional: serves the dashboard on http://localhost:5173 and proxies /api and /auth to the existing api service.
+# Use together with the main file:  docker compose -f docker-compose.yml -f docker-compose.frontend.yml up --build
+services:
+  frontend:
+    build:
+      context: ./frontend
+    depends_on: [api]
+    ports: ["5173:80"]

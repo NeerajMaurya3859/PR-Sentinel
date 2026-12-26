@@ -1,0 +1,57 @@
+# Our own rules. Rule files from the repository under review are never loaded.
+rules:
+  - id: py-eval-exec
+    languages: [python]
+    severity: ERROR
+    message: eval or exec on a non-constant value can run attacker code
+    patterns:
+      - pattern-either:
+          - pattern: eval($X, ...)
+          - pattern: exec($X, ...)
+      - pattern-not: eval("...", ...)
+      - pattern-not: exec("...", ...)
+  - id: py-subprocess-shell
+    languages: [python]
+    severity: ERROR
+    message: shell=True with a built command allows command injection
+    patterns:
+      - pattern: subprocess.$F($CMD, ..., shell=True, ...)
+      - pattern-not: subprocess.$F("...", ..., shell=True, ...)
+  - id: py-pickle-load
+    languages: [python]
+    severity: WARNING
+    message: unpickling untrusted data can run code
+    pattern-either:
+      - pattern: pickle.load(...)
+      - pattern: pickle.loads(...)
+  - id: py-unsafe-yaml
+    languages: [python]
+    severity: ERROR
+    message: yaml.load without a safe loader can create arbitrary objects
+    patterns:
+      - pattern: yaml.load(...)
+      - pattern-not: yaml.load(..., Loader=yaml.SafeLoader)
+      - pattern-not: yaml.load(..., Loader=yaml.CSafeLoader)
+  - id: py-tls-verify-off
+    languages: [python]
+    severity: WARNING
+    message: TLS certificate verification is turned off
+    pattern-either:
+      - pattern: requests.$F(..., verify=False, ...)
+      - pattern: httpx.$F(..., verify=False, ...)
+  - id: py-sql-string-built
+    languages: [python]
+    severity: ERROR
+    message: SQL built from strings; use query parameters
+    pattern-either:
+      - pattern: $C.execute(f"...", ...)
+      - pattern: $C.execute("..." + $X, ...)
+      - pattern: $C.execute("..." % $X, ...)
+      - pattern: $C.execute("...".format(...), ...)
+  - id: py-weak-hash
+    languages: [python]
+    severity: WARNING
+    message: MD5 and SHA-1 are unsafe for passwords and signatures
+    pattern-either:
+      - pattern: hashlib.md5(...)
+      - pattern: hashlib.sha1(...)
