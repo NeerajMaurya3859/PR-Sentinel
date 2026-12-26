@@ -126,6 +126,7 @@ The analysis page lists pull-request analysis runs, their status, risk level, fi
 
 The settings page displays GitHub integration status, AI review configuration, installed scanners, and configured analysis limits.
 
+![image alt]{https://github.com/NeerajMaurya3859/PR-Sentinel/blob/8486010df1d7d84aa9e53d2a888a51e9841a2a12/Screenshot%202026-12-23%20191126.png}
 
 ## Architecture
 
