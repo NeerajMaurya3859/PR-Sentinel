@@ -115,7 +115,7 @@ PR Sentinel aims to automate part of this review process by analyzing changed co
 ### Overview
 
 The overview page summarizes connected repositories, analyzed pull requests, analysis activity, and finding severity.
-
+![image alt](https://github.com/NeerajMaurya3859/PR-Sentinel/blob/76a0084329925eb11067440af263bc182bbb9b33/Screenshot%202026-12-23%20191045.png)
 
 ### Analysis History
 
