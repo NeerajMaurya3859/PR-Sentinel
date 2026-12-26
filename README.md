@@ -120,7 +120,7 @@ The overview page summarizes connected repositories, analyzed pull requests, ana
 ### Analysis History
 
 The analysis page lists pull-request analysis runs, their status, risk level, finding counts, commit, and execution duration.
-
+![image alt](https://github.com/NeerajMaurya3859/PR-Sentinel/blob/1f1b5967c89dd15f50de79858a4da4646233aed4/Screenshot%202026-12-23%20191125.png)
 
 ### Settings
 
